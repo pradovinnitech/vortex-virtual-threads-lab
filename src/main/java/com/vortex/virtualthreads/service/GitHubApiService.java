@@ -197,7 +197,7 @@ public class GitHubApiService {
         if (username.length() > 39) {
             throw new IllegalArgumentException("Username too long");
         }
-        if (!username.matches("^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$")) {
+        if (!username.matches("^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])*$")) {
             throw new IllegalArgumentException("Invalid username format");
         }
     }
