@@ -189,6 +189,7 @@ public class GitHubApiService {
     /**
      * Validate username to prevent injection attacks.
      * GitHub usernames can only contain alphanumeric characters and hyphens.
+     * Cannot start or end with a hyphen.
      */
     private void validateUsername(String username) {
         if (username == null || username.isEmpty()) {
@@ -197,7 +198,9 @@ public class GitHubApiService {
         if (username.length() > 39) {
             throw new IllegalArgumentException("Username too long");
         }
-        if (!username.matches("^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])*$")) {
+        // Simpler regex that avoids ReDoS
+        // Must start and end with alphanumeric, middle can have hyphens
+        if (!username.matches("^[a-zA-Z0-9]([a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$")) {
             throw new IllegalArgumentException("Invalid username format");
         }
     }
